@@ -4,9 +4,8 @@ A hobby mod for [The Powder Toy](https://powdertoy.co.uk) that adds a simplified
 simulation of radioactive decay, neutrons and fission. I made it for fun as a
 personal project, with help from Claude (Anthropic's AI assistant).
 
-It's a game, not a physics tool. Many things are simplified, approximated or
-sped up so they're playable (see "Simplifications" below), and it shouldn't be
-used for anything where accuracy matters.
+Lots of things are simplified or sped up to keep it playable (see
+"Simplifications" below).
 
 ## What it adds
 
