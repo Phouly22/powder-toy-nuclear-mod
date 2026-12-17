@@ -2,7 +2,7 @@
 
 A hobby mod for [The Powder Toy](https://powdertoy.co.uk) that adds a simplified
 simulation of radioactive decay, neutrons and fission. I made it for fun as a
-personal project, with help from Claude (Anthropic's AI assistant).
+personal project, with help from Claude.
 
 Lots of things are simplified or sped up to keep it playable (see
 "Simplifications" below).
@@ -82,4 +82,4 @@ If you spot something that's wrong or could be better, I'd be glad to hear it.
   M. Wang, W.J. Huang, S. Naimi and G. Audi, Chin. Phys. C 45, 030001 (2021).
 - Melting and boiling points are from the mendeleev Python package.
 - The Powder Toy is made by The Powder Toy team, under the GPL-3.0.
-- Written with help from Claude, by Anthropic.
+- Written with help from Claude.
