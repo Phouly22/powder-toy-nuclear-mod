@@ -1,75 +1,86 @@
 # Powder Toy nuclear mod
 
-A Lua mod for [The Powder Toy](https://powdertoy.co.uk) that adds real nuclear physics:
-every observed nuclide, radioactive decay, neutron moderation, fission and
-breeding, plus tools to separate, store and detect what you make.
+A hobby mod for [The Powder Toy](https://powdertoy.co.uk) that adds a simplified
+simulation of radioactive decay, neutrons and fission. I made it for fun as a
+personal project, with help from Claude (Anthropic's AI assistant).
 
-## Features
+It's a game, not a physics tool. Many things are simplified, approximated or
+sped up so they're playable (see "Simplifications" below), and it shouldn't be
+used for anything where accuracy matters.
 
-- **Every nuclide as one element.** All 3,339 observed nuclides from NUBASE2020,
-  with real half-lives and decay modes: alpha, beta-, beta+/electron capture,
-  spontaneous fission, proton and neutron emission. Each melts and boils at its
-  element's real temperatures. Hover a particle to see what it is.
-- **Neutrons.** Fission makes fast neutrons (`FNEU`); water, heavy water,
-  graphite and other moderators slow them into thermal neutrons (the game's
-  `NEUT`) by real collision counts. Beryllium reflects, hafnium and boron
-  absorb, zirconium lets them through. Delayed neutrons use six-group data.
-- **Fission and breeding.** Fission splits a nucleus into two real fragments
-  that decay down their own chains. Xe-135 and Sm-149 poison the reaction.
-  U-238 breeds plutonium; plutonium breeds americium; bismuth becomes
-  polonium-210.
-- **Campaign.** Start with natural uranium and stable raw materials; everything
-  else has to be made. `NUCL.setSandbox(true)` unlocks everything.
-- **Bank.** The `VACU` tool deletes what it touches and keeps it; `BANK` paints
-  it back out. In campaign, the bank is your inventory.
-- **Isotope filter.** `IFLT` passes nuclides of one mass number and holds the rest.
-- **Geiger detector.** `GEIG` counts and absorbs chosen radiation and sparks
-  wires on each count, so it can drive the game's electronics.
-- **Chart of nuclides.** A button opens the chart; nuclides you have banked are
-  discovered and coloured by decay mode.
-- **Reactor layouts.** Four example saves in `layouts/`.
+## What it adds
+
+- **Nuclides.** One element (`NUCL`) that can be any of the nuclides listed in
+  the NUBASE2020 data table, using its half-lives and decay modes. Hover a
+  particle to see which nuclide it is. Each one melts and boils at its
+  element's listed temperatures.
+- **Neutrons.** Fission gives off fast neutrons (`FNEU`). Materials like water,
+  heavy water and graphite slow them into the game's own neutrons, and others
+  reflect or absorb them.
+- **Fission and breeding.** Fission splits a nucleus into two fragments that
+  then decay on their own. Uranium-238 can turn into plutonium, and so on.
+- **Campaign mode.** You start with natural uranium and a few raw materials and
+  make the rest. `NUCL.setSandbox(true)` in the console unlocks everything.
+- **Bank.** The `VACU` tool picks material up and stores it; `BANK` places it
+  back down.
+- **Isotope filter.** `IFLT` lets nuclides of one mass number through and holds
+  the rest back.
+- **Detector.** `GEIG` counts chosen kinds of radiation and sends a spark to
+  wires touching it on each count, so it can be used with the game's
+  electronics.
+- **Chart of nuclides.** A button opens a chart showing which nuclides you've
+  collected so far.
+- **Example layouts.** Four reactor-style saves in `layouts/`.
 
 ## Install
 
-Needs The Powder Toy 100 or newer.
+Needs The Powder Toy version 100 or newer.
 
-1. Find the Powder Toy data folder: the one holding `powder.pref` and the
-   `Saves` folder.
+1. Find the Powder Toy data folder: the one with `powder.pref` and the `Saves`
+   folder in it.
 2. Copy `autorun.lua`, `nuclide_mod.lua` and `nubase_data.lua` into it, and the
    files in `layouts/` into its `Saves` folder. If you already have an
-   `autorun.lua`, add `dofile("nuclide_mod.lua")` to it instead.
-3. Start the game. The console (`~`) shows "Nuclide mod loaded".
+   `autorun.lua`, add the line `dofile("nuclide_mod.lua")` to it instead of
+   replacing it.
+3. Start the game. The console (`~` key) should say "Nuclide mod loaded".
 
-Open the reactor layouts with **Ctrl+click on Open** so their settings
+Open the example layouts with **Ctrl+click on Open** so their settings
 (gravity off) are applied.
 
 ## Console settings
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `NUCL.secondsPerFrame` | `1e12` | Speed of radioactive decay |
+| `NUCL.secondsPerFrame` | `1e12` | How fast decay runs |
 | `NUCL.delayedBoost` | `1` | Multiplier on delayed neutrons |
-| `NUCL.decayHeat` | `1` | Heat from decay (0 = off) |
-| `NUCL.alphaNBoost` | `1000` | Boost on Be-9(alpha,n), which is too rare to see at real rates |
-| `NUCL.photoNBoost` | `100` | Boost on photoneutrons in beryllium and heavy water |
-| `NUCL.filterChurn` | `0.2` | How hard isotope filters stir what they hold back |
-| `NUCL.showCounters` | `true` | The radiation counter box |
+| `NUCL.decayHeat` | `1` | Heat from decay (0 turns it off) |
+| `NUCL.alphaNBoost` | `1000` | Boost on alpha-beryllium neutron reactions, so they're visible |
+| `NUCL.photoNBoost` | `100` | Boost on gamma-ray neutron reactions, so they're visible |
+| `NUCL.filterChurn` | `0.2` | How much isotope filters stir the material they hold back |
+| `NUCL.showCounters` | `true` | Shows the radiation counter box |
 
 `NUCL.setSandbox(true)`, `NUCL.pickNuclide("Co-60")` and `NUCL.resetCounters()`
 are also available.
 
-## Accuracy notes
+## Simplifications
 
-Half-lives, decay modes and decay energies are real (NUBASE2020). Cross-sections
-are hand-entered for the uranium, plutonium and americium isotopes, Bi-209 and
-the main neutron poisons; other actinides use estimates. Gamma lines exist for
-the hand-entered nuclides and common sources (Co-60, Cs-137, Na-22, I-131 and
-the main fission products); other decays give off no gammas. Short half-lives
-are stretched so short-lived nuclides stay around long enough to use, keeping
-their order. A few rare reactions are boosted (see the table).
+This is a rough, game-scale model. Some of the bigger shortcuts:
+
+- Time is heavily sped up, and short half-lives are stretched so short-lived
+  nuclides stay on screen long enough to see.
+- Neutron interaction values are entered by hand for only a handful of
+  nuclides; everything else uses made-up estimates.
+- Only some nuclides give off gamma rays when they decay; most give off none.
+- A few rare reactions are boosted many times over so they show up at all.
+- One pixel stands in for a lump of material, and a lot of detail (chemistry,
+  energy spectra, geometry) is left out entirely.
+
+If you spot something that's wrong or could be better, I'd be glad to hear it.
 
 ## Credits
 
-Decay data: NUBASE2020, F.G. Kondev et al., Chin. Phys. C 45, 030001 (2021).
-Melting and boiling points: the mendeleev package. The Powder Toy is by
-The Powder Toy team, under the GPL-3.0.
+- Half-lives and decay modes are from the NUBASE2020 evaluation: F.G. Kondev,
+  M. Wang, W.J. Huang, S. Naimi and G. Audi, Chin. Phys. C 45, 030001 (2021).
+- Melting and boiling points are from the mendeleev Python package.
+- The Powder Toy is made by The Powder Toy team, under the GPL-3.0.
+- Written with help from Claude, by Anthropic.
